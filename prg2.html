@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DOM Manipulation Example</title>
+<style> body {
+font-family: Arial, sans-serif; margin: 20px;
+}
+#myBox { padding: 10px;
+border: 2px solid black; margin-bottom: 15px;
+}
+.special { color: green;
+font-weight: bold;
+}
+</style>
+</head>
+<body>
+<h2>JavaScript DOM Manipulation</h2>
+
+<!-- Target element -->
+<div id="myBox">This is a div with id="myBox".</div>
+
+<!-- List of items -->
+<ul>
+<li>Apple</li>
+<li>Mango</li>
+<li>Orange</li>
+</ul>
+
+<!-- Buttons -->
+<button>Button 1</button>
+<button>Button 2</button>
+ 
+<button>Button 3</button>
+
+<!-- Paragraphs -->
+<p>This is paragraph 1.</p>
+<p>This is paragraph 2.</p>
+<p class="special">This is paragraph 3 with a special class.</p>
+
+<script>
+// a) Change the background color of an element by its id document.getElementById("myBox").style.backgroundColor = "lightblue";
+
+// b) Change the text color of all list items (<li>) to blue let listItems = document.getElementsByTagName("li"); for (let item of listItems) {
+item.style.color = "blue";
+}
+
+// c) Change the text of all buttons to "Clicked!" when clicked let buttons = document.getElementsByTagName("button"); for (let btn of buttons) {
+btn.addEventListener("click", function () { btn.innerText = "Clicked!";
+});
+}
+
+// d) Increase the font size of all paragraphs
+let paragraphs = document.getElementsByTagName("p"); for (let para of paragraphs) {
+para.style.fontSize = "20px";
+}
+
+// e) Select the first element with a specific class and change its text let firstSpecial = document.querySelector(".special");
+firstSpecial.innerText = "This text was changed using querySelector!";
+</script>
+</body>
+</html>
